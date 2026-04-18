@@ -1,0 +1,513 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms' {
+  strategy: class;
+}
+
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../views";
+@source "../../../extensions/**/*.blade.php";
+
+@theme {
+  /* ── Font Family (Catalyst Obsidian) ── */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* ── Shadows (Catalyst surface elevation) ── */
+  --shadow-surface-light: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-surface-dark: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-elevated: 0 4px 12px -2px rgb(0 0 0 / 0.1);
+  --shadow-elevated-dark: 0 4px 12px -2px rgb(0 0 0 / 0.5);
+
+  /* ── Animations ── */
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-20deg); }
+    50% { transform: rotate(20deg); }
+  }
+
+  --animate-fade-in: fadeIn 0.2s ease-out;
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  --animate-slide-up: slideUp 0.3s ease-out;
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@theme inline {
+  /* ── Branding Colors ── */
+  --color-primary: hsl(var(--color-primary));
+  --color-secondary: hsl(var(--color-secondary));
+
+  /* ── Neutral Colors ── */
+  --color-neutral: hsl(var(--color-neutral));
+
+  /* ── Text Colors ── */
+  --color-base: hsl(var(--color-base));
+  --color-muted: hsl(var(--color-muted));
+  --color-inverted: hsl(var(--color-inverted));
+
+  /* ── State Colors ── */
+  --color-success: hsl(var(--color-success));
+  --color-error: hsl(var(--color-error));
+  --color-warning: hsl(var(--color-warning));
+  --color-inactive: hsl(var(--color-inactive));
+  --color-info: hsl(var(--color-info));
+
+  /* ── Background Colors ── */
+  --color-background: hsl(var(--color-background));
+  --color-background-secondary: hsl(var(--color-background-secondary));
+
+  /* ── Card / Surface Colors (Catalyst sync) ── */
+  --color-card: hsl(var(--color-card));
+  --color-surface2: hsl(var(--color-surface2));
+  --color-surface3: hsl(var(--color-surface3));
+
+  /* ── Border Radius (Catalyst sync) ── */
+  --radius: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CATALYST OBSIDIAN — Base Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-neutral, currentColor);
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-display {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  }
+
+  *:focus-visible {
+    outline: 2px solid hsl(var(--color-primary));
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  ::selection {
+    background: hsl(var(--color-primary) / 0.2);
+  }
+
+  /* ── Dark mode shadow variants ── */
+  .dark .shadow-surface-light {
+    --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    box-shadow: var(--tw-shadow);
+  }
+
+  .dark .shadow-elevated {
+    --tw-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.5);
+    box-shadow: var(--tw-shadow);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CATALYST OBSIDIAN — Scrollbar
+   ═══════════════════════════════════════════════════════════════════ */
+
+html,
+body,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--color-neutral)) transparent;
+}
+
+::-webkit-scrollbar {
+  background: transparent;
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--color-neutral));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--color-muted));
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CATALYST OBSIDIAN — Custom Select
+   ═══════════════════════════════════════════════════════════════════ */
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2371717a' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+select option {
+  background-color: hsl(var(--color-background-secondary));
+  color: hsl(var(--color-base));
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CATALYST OBSIDIAN — Component Utilities
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Line clamp ── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Dashboard centering ── */
+.container.mt-14 {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) { .container.mt-14 { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1024px) { .container.mt-14 { padding-left: 2rem; padding-right: 2rem; } }
+
+.progress-catalyst {
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+  background: hsl(var(--color-neutral));
+  overflow: hidden;
+}
+
+.progress-catalyst-bar {
+  height: 100%;
+  border-radius: 0.1875rem;
+  background: hsl(var(--color-primary));
+  transition: width 0.3s ease;
+}
+
+@import './easymde.css';
+
+/* ═══════════════════════════════════════════════════════════════════
+   CATALYST OBSIDIAN — Responsiveness Utilities
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Safe area insets for notched devices (iPhone X+, etc.) */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Prevent horizontal scroll from decorative elements */
+.app-shell {
+  overflow-x: hidden;
+}
+
+/* ── Better pagination on mobile ── */
+nav[aria-label="Pagination Navigation"] {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+nav[aria-label="Pagination Navigation"] button,
+nav[aria-label="Pagination Navigation"] span {
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  min-width: 2rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  nav[aria-label="Pagination Navigation"] button,
+  nav[aria-label="Pagination Navigation"] span {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ── Fix default theme center.blade.php card styling ── */
+.bg-primary-800 {
+  background-color: hsl(var(--color-card)) !important;
+  border: 1px solid hsl(var(--color-neutral) / 0.5);
+  border-radius: 0.75rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CATALYST OBSIDIAN — Responsive Overrides
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Footer spacing (override default theme's excessive margins) ── */
+footer {
+  margin-top: auto !important;
+}
+
+footer .my-12 {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+footer .mt-44,
+footer .lg\:mt-72 {
+  margin-top: 0 !important;
+}
+
+footer .mt-4.mb-6 {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Safe-area-inset handled above with @supports guard */
+
+/* ── iOS Safari dvh fallback ── */
+@supports not (height: 100dvh) {
+  .supports-dvh {
+    height: 100vh;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CATALYST OBSIDIAN — Default Theme Component Overrides
+
+   Paymenter falls back to default theme components for many UI
+   elements. These use old Paymenter color classes (bg-primary-800,
+   text-primary-100, etc.) that don't exist in our Tailwind build,
+   leaving elements unstyled. Some also use standard Tailwind utilities
+   (rounded-md, shadow-sm, text-white) with values that clash with
+   our design system.
+
+   Since we CANNOT edit the default blade files, we fix everything
+   via CSS overrides here.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Global Old Paymenter Color Class Definitions ── */
+/* These classes are NOT in our Tailwind build (our theme never uses
+   them), so default components that reference them get no styling.
+   We define them here to map to our Catalyst design system. */
+
+/* text-primary-100 — default theme uses this for labels, titles,
+   modal headings, close buttons. Maps to our foreground color. */
+.text-primary-100 {
+  color: hsl(var(--color-base)) !important;
+}
+
+/* text-primary-500 — default theme uses this for setting descriptions.
+   Should be muted, not a primary tint. */
+.text-primary-500 {
+  color: hsl(var(--color-muted)) !important;
+}
+
+/* text-light — non-standard class used in configoption.blade.php.
+   Doesn't exist in our build at all. */
+.text-light {
+  color: hsl(var(--color-base)) !important;
+}
+
+/* ring-offset-primary-800 — checkbox component ring offset.
+   References old purple; use our background instead. */
+.ring-offset-primary-800 {
+  --tw-ring-offset-color: hsl(var(--color-background)) !important;
+}
+
+/* ── 2. Center Component (Auth Pages) ── */
+/* default/views/components/center.blade.php
+   Used by: register, password request, password reset
+   Structure: flex wrapper > centering div > container > card div */
+
+/* Fix min-h-[100vh] → min-h-dvh for mobile browsers.
+   This class isn't in our build, so the wrapper has no min-height. */
+.min-h-\[100vh\] {
+  min-height: 100dvh !important;
+}
+
+/* Card: replace old bg-primary-800 with our card surface.
+   The center card has both bg-primary-800 and rounded-md+shadow-sm. */
+div.bg-primary-800.rounded-md,
+div.bg-primary-800.shadow-sm {
+  background-color: hsl(var(--color-card) / 0.6) !important;
+  border: 1px solid hsl(var(--color-neutral) / 0.5);
+  border-radius: 0.75rem !important; /* rounded-xl */
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+}
+
+.dark div.bg-primary-800.rounded-md,
+.dark div.bg-primary-800.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3) !important;
+}
+
+/* Reduce excessive sm:px-14 (3.5rem) padding on small tablets.
+   At 640px, a full-width card minus mx-4 leaves ~608px.
+   3.5rem padding each side = 496px content — too tight.
+   Reduce to 2rem (px-8) for better proportions. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .min-h-\[100vh\] .sm\:px-14 {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+}
+
+/* ── 3. Form: Textarea ── */
+/* default/views/components/form/textarea.blade.php */
+
+/* Fix textarea: bg-primary-800 → our input background */
+textarea.bg-primary-800 {
+  background-color: hsl(var(--color-background)) !important;
+}
+
+/* Fix textarea: border-2 → border (1px, matching our input) */
+textarea.border-2 {
+  border-width: 1px !important;
+}
+
+/* Fix textarea: rounded-md → rounded-lg */
+textarea.rounded-md {
+  border-radius: 0.5rem !important;
+}
+
+/* Add focus ring matching our input component */
+textarea:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px hsl(var(--color-primary) / 0.4) !important;
+  border-color: hsl(var(--color-primary)) !important;
+}
+
+/* ── 4. Form: Select ── */
+/* default/views/components/form/select.blade.php */
+
+/* Fix select: rounded-md → rounded-lg */
+select.rounded-md {
+  border-radius: 0.5rem !important;
+}
+
+/* Add focus ring matching our input component */
+select:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px hsl(var(--color-primary) / 0.4) !important;
+  border-color: hsl(var(--color-primary)) !important;
+}
+
+/* ── 5. Form: Radio ── */
+/* default/views/components/form/radio.blade.php */
+
+/* Fix radio: border-2 → border (1px) */
+input[type="radio"].border-2 {
+  border-width: 1px !important;
+}
+
+/* Fix radio: rounded-md → rounded-lg */
+input[type="radio"].rounded-md {
+  border-radius: 0.5rem !important;
+}
+
+/* ── 6. Pagination ── */
+/* default/views/components/pagination.blade.php */
+
+/* Fix text-white on pagination buttons.
+   In our light theme, bg-background-secondary is light gray —
+   white text is invisible. Override to our foreground color. */
+nav .bg-background-secondary.text-white {
+  color: hsl(var(--color-base)) !important;
+}
+
+/* Responsive pagination: smaller buttons on mobile */
+@media (max-width: 639px) {
+  nav .bg-background-secondary {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
+    font-size: 0.75rem !important;
+  }
+}
+
+/* Wrap pagination nav on small screens to prevent overflow.
+   Target specifically: navs containing pagination-style spans. */
+nav.flex:has(> .bg-background-secondary),
+nav[aria-label="Pagination Navigation"] {
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 0.25rem !important;
+}
+
+/* ── 7. Modal & Confirmation ── */
+/* default/views/components/modal.blade.php
+   default/views/components/confirmation.blade.php */
+
+/* Override rounded → rounded-xl for modal dialogs.
+   Modals use fixed overlay with a dialog that has class="rounded".
+   We target dialogs inside fixed overlays with background. */
+.fixed .rounded[style*="background"],
+.fixed .rounded.bg-background-secondary,
+.fixed .rounded.bg-primary-800 {
+  border-radius: 0.75rem !important;
+}
+
+/* Reduce modal vertical margins (mb-8 mt-8 = 2rem each) on short screens
+   to prevent the modal from being too tall and causing scroll issues. */
+@media (max-height: 640px) {
+  .fixed .mb-8.mt-8,
+  .fixed > .mb-8,
+  .fixed > .mt-8 {
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+}
+
+/* ── 8. Loading Spinner ── */
+/* default/views/components/loading.blade.php
+   Uses fill-black / dark:fill-white — should use our foreground. */
+
+.fill-black {
+  fill: hsl(var(--color-base)) !important;
+}
+
+/* Ensure dark mode also uses our base color (not raw white) */
+.dark .dark\:fill-white {
+  fill: hsl(var(--color-base)) !important;
+}
+
+/* ── 9. Auth: 2FA Page ── */
+/* default/views/auth/2fa.blade.php
+   Uses max-w-md mx-auto with NO card/background styling.
+   The form floats bare on the page. We add card styling. */
+
+main .max-w-md:has(form) {
+  background-color: hsl(var(--color-card) / 0.6);
+  border: 1px solid hsl(var(--color-neutral) / 0.5);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.dark main .max-w-md:has(form) {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+}

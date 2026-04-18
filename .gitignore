@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts (regenerate with `npm run build`)
+theme/public/catalyst/assets/*
+!theme/public/catalyst/assets/.gitkeep
+
+# Package archives
+*.zip
+*.tar.gz
+*.tar
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
